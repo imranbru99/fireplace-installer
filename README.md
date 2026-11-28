@@ -1,29 +1,50 @@
-# Emberwick Hearth Co. — Laravel 13 + Filament 3 Fireplace ERP
+# Emberwick Hearth Co.
 
-Production-ready website, ERP, and AI toolkit for a Denver / Front Range fireplace installation SME. Public marketing site, Filament admin, FAQ-trained chatbot, content generators, and a seeded knowledge base.
+Full-stack business platform for a fireplace installer company — public website, Filament admin ERP, knowledge base, and AI assistants in one Laravel app.
 
-## ✨ Features
+## Features
 
-- 🔥 Public landing page with hero, services, about, ERP preview, and contact
-- 🧱 Service detail pages for gas, wood, electric, mantels, and venting
-- 📚 Blog + knowledge base with homeowner guides and admin manuals
-- 💬 Floating WhatsApp button + AI chatbot (OpenAI / Gemini / demo FAQ)
-- 🧾 Full Filament ERP: customers, install jobs, inventory, invoices, payments, appointments
-- 👥 Roles: Admin, Manager, Staff (Spatie Permission)
-- 📊 Dashboard widgets with job charts and revenue stats
-- 🤖 Admin AI assistants: blog, service copy, automation ideas, troubleshooting
-- ⚙️ Company settings page and realistic demo seeders
+### Public website
+- Marketing home with hero, services, about, and contact
+- Dedicated service pages for the fireplace installer offer set
+- Blog / journal with seeded posts
+- Knowledge base (common issues, guides, admin notes, troubleshooting)
+- Contact form that saves leads to the database
+- Floating WhatsApp button
+- Public AI chatbot (FAQ-trained; live API when keys are set)
 
-## 🛠️ Tech Stack
+### Admin ERP (`/admin`)
+- Customers / clients
+- Jobs / projects / orders
+- Inventory & products
+- Invoices & payments
+- Appointments / scheduling
+- Roles: Admin, Manager, Staff (Spatie Permission)
+- Reports dashboard with stats and charts
+- Company settings
+- AI Studio: content drafts, automation ideas, troubleshooting help
+- Seeded demo data for a complete walkthrough
 
-- Laravel 13
-- Filament 3
-- Tailwind CSS + Livewire + Alpine.js
-- Spatie Laravel Permission
-- SQLite (demo) / MySQL (production)
-- OpenAI PHP-compatible HTTP + Gemini fallback config
+### AI
+- Public chatbot widget
+- Admin content generator
+- Automation suggestions panel
+- Troubleshooting assistant
+- OpenAI or Gemini via HTTP — FAQ demo mode when keys are empty
 
-## 🚀 Installation
+## Technology
+
+| Layer | Stack |
+|-------|--------|
+| Backend | Laravel 13, PHP 8.3+ |
+| Admin | Filament 3 |
+| UI | Livewire, Alpine.js, Tailwind CSS |
+| Auth / roles | Spatie Laravel Permission |
+| Database | MySQL or SQLite (local demo) |
+| AI | OpenAI / Gemini REST (`App\Services\AiService`) |
+| Tooling | Composer, Vite, Artisan |
+
+## Getting started
 
 ```bash
 git clone https://github.com/imranbru99/fireplace-installer.git
@@ -31,16 +52,19 @@ cd fireplace-installer
 composer install
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
+# SQLite demo: create database/database.sqlite if needed
 php artisan migrate --seed
-npm install && npm run build
 php artisan serve
 ```
 
-Admin panel: `http://localhost:8000/admin`  
-Login: `admin@example.com` / `password`
+| Surface | URL |
+|---------|-----|
+| Public site | http://localhost:8000 |
+| Admin | http://localhost:8000/admin |
 
-Optional AI keys in `.env`:
+**Demo login:** `admin@example.com` / `password`
+
+Optional in `.env`:
 
 ```
 OPENAI_API_KEY=
@@ -49,9 +73,7 @@ GEMINI_API_KEY=
 GEMINI_MODEL=gemini-1.5-flash
 ```
 
-Without keys, the chatbot and generators use fireplace FAQ demo responses.
-
-## 📸 Screenshots / Visual Dashboard
+## Screenshots
 
 ![Emberwick fireplace living room](https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=1200&q=80)
 
@@ -59,15 +81,9 @@ Without keys, the chatbot and generators use fireplace FAQ demo responses.
 
 ![Modern fireplace seating area](https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=1200&q=80)
 
-## 🌐 Live Demo
+## Live demo
 
-Placeholder — deploy to your preferred host (Forge, Vapor, shared Laravel hosting) and update this section with the public URL.
-
-## 🔍 SEO-optimized repo description
-
-```
-Emberwick Hearth Co. — Laravel 13 + Filament 3 fireplace installation website & ERP with AI chatbot, invoices, scheduling, and Denver demo data.
-```
+Deploy to Forge, Vapor, or any PHP 8.3+ host, then replace this section with your public URL.
 
 ---
 
@@ -86,3 +102,4 @@ Delivery Mode: Async-ready, Slack, Discord, Jira, GitHub, and production-first a
 | 📧 Direct Email | me@imrandev.bd | Send Email ↗ |
 | 🐦 X (Twitter) | @imrandev_bd | Follow ↗ |
 | 📺 YouTube Tech | @ImranDevBD | Subscribe ↗ |
+
