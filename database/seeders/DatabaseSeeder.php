@@ -385,5 +385,7 @@ class DatabaseSeeder extends Seeder
                 $article + ['is_published' => true]
             );
         }
+
+        $this->call(BusinessOpsSeeder::class);
     }
 }
